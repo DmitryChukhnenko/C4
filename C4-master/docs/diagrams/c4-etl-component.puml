@@ -1,0 +1,80 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+title C3 Component: ETL-пайплайны по доменам
+
+' Источники данных
+Container(onlineStore, "Интернет-магазин", "Web", "Онлайн-заказы")
+Container(mobileApp, "Мобильное приложение", "Mobile", "Мобильные заказы")
+Container(crm, "CRM", "CRM", "Клиенты и сегменты")
+Container(wms, "WMS", "WMS", "Остатки и складские операции")
+Container(trade1c, "1С Торговля", "1С", "Продажи, товары, цены")
+Container(sd1c, "1С SD", "Service Desk", "Заявки и инциденты")
+System_Ext(pos, "Офлайн-кассы", "POS", "Чеки и возвраты")
+System_Ext(social, "Социальные сети", "API", "Отзывы и упоминания")
+
+' Хранилище данных
+Container(dwh, "Хранилище данных", "Data Warehouse", "fact_* и dim_* таблицы")
+
+' ETL-пайплайны по доменам (вместо монолита)
+Container_Boundary(etl_sales, "ETL: Продажи") {
+    Component(extract_sales, "Extract", "Адаптеры", "Сбор из онлайн-магазина, 1С, POS")
+    Component(transform_sales, "Transform", "Очистка", "Нормализация сумм, валют, каналов")
+    Component(load_sales, "Load", "Загрузчик", "Запись в fact_sales")
+}
+
+Container_Boundary(etl_customers, "ETL: Клиенты") {
+    Component(extract_cust, "Extract", "CRM-коннектор", "Выгрузка клиентов и сегментов")
+    Component(transform_cust, "Transform", "Дедупликация", "Объединение профилей по телефону/email")
+    Component(load_cust, "Load", "Загрузчик", "Запись в dim_customer")
+}
+
+Container_Boundary(etl_stock, "ETL: Склад") {
+    Component(extract_stock, "Extract", "WMS-адаптер", "Получение остатков и движений")
+    Component(transform_stock, "Transform", "Синхронизация", "Привязка товаров к справочнику")
+    Component(load_stock, "Load", "Загрузчик", "Запись в fact_stock")
+}
+
+Container_Boundary(etl_reviews, "ETL: Отзывы") {
+    Component(extract_rev, "Extract", "Social API", "Сбор отзывов и упоминаний")
+    Component(transform_rev, "Transform", "NLP-обработка", "Определение тональности, категоризация")
+    Component(load_rev, "Load", "Загрузчик", "Запись в fact_reviews")
+}
+
+' Логирование ошибок (общий компонент)
+Component(error_logger, "Error Logger", "Журнал", "Фиксация ошибок по всем пайплайнам")
+
+' Потоки: Источники → ETL
+Rel(onlineStore, extract_sales, "JSON: заказы")
+Rel(mobileApp, extract_sales, "JSON: заказы")
+Rel(trade1c, extract_sales, "XML: продажи")
+Rel(pos, extract_sales, "CSV: чеки")
+Rel(crm, extract_cust, "API: клиенты")
+Rel(wms, extract_stock, "API: остатки")
+Rel(social, extract_rev, "API: отзывы")
+Rel(sd1c, extract_sales, "API: заявки")
+
+' Потоки: ETL-этапы
+Rel(extract_sales, transform_sales, "Сырые данные")
+Rel(transform_sales, load_sales, "Очищенные данные")
+Rel(load_sales, dwh, "fact_sales + связи")
+
+Rel(extract_cust, transform_cust, "Сырые профили")
+Rel(transform_cust, load_cust, "Унифицированные клиенты")
+Rel(load_cust, dwh, "dim_customer")
+
+Rel(extract_stock, transform_stock, "Сырые остатки")
+Rel(transform_stock, load_stock, "Нормализованные остатки")
+Rel(load_stock, dwh, "fact_stock")
+
+Rel(extract_rev, transform_rev, "Сырые отзывы")
+Rel(transform_rev, load_rev, "Обогащённые отзывы")
+Rel(load_rev, dwh, "fact_reviews")
+
+' Ошибки → логгер
+Rel(transform_sales, error_logger, "Ошибки валидации")
+Rel(transform_cust, error_logger, "Ошибки дедупликации")
+Rel(transform_stock, error_logger, "Ошибки справочников")
+Rel(transform_rev, error_logger, "Ошибки NLP")
+
+@enduml

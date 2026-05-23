@@ -1,0 +1,53 @@
+[
+  {
+    "stock_datetime": "2026-05-03T21:00:00",
+    "store_code": "WH-01",
+    "store_name": "Основной склад",
+    "city": "Москва",
+    "address": "Москва, Складская 1",
+    "store_type": "склад",
+    "product_code": "P100",
+    "product_name": "Смартфон X100",
+    "category_name": "Смартфоны",
+    "brand_name": "Northwind",
+    "supplier_name": "Поставщик А",
+    "current_price": "39990.00",
+    "quantity_available": 4,
+    "quantity_reserved": 2,
+    "stock_value": "159960.00"
+  },
+  {
+    "stock_datetime": "2026-05-03T21:00:00",
+    "store_code": "WH-01",
+    "store_name": "Основной склад",
+    "city": "Москва",
+    "address": "Москва, Складская 1",
+    "store_type": "склад",
+    "product_code": "P200",
+    "product_name": "Ноутбук Pro 14",
+    "category_name": "Ноутбуки",
+    "brand_name": "Contoso",
+    "supplier_name": "Поставщик Б",
+    "current_price": "89990.00",
+    "quantity_available": 8,
+    "quantity_reserved": 1,
+    "stock_value": "719920.00"
+  },
+  {
+    "stock_datetime": "2026-05-03T21:00:00",
+    "store_code": "WH-02",
+    "store_name": "Склад региональный",
+    "city": "Казань",
+    "address": "Казань, Товарная 8",
+    "store_type": "склад",
+    "product_code": "P400",
+    "product_name": "Наушники Air Sound",
+    "category_name": "Аудио",
+    "brand_name": "Adventure Works",
+    "supplier_name": "Поставщик Г",
+    "current_price": "5990.00",
+    "quantity_available": 2,
+    "quantity_reserved": 1,
+    "stock_value": "11980.00"
+  }
+]

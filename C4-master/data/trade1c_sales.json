@@ -1,0 +1,42 @@
+[
+  {
+    "order_number": "POS-3001",
+    "order_datetime": "2026-05-01 16:40:00",
+    "customer_external_id": "C002",
+    "channel": "store",
+    "store_code": "STORE-01",
+    "store_name": "Магазин Центральный",
+    "city": "Москва",
+    "address": "Москва, Тверская 10",
+    "store_type": "магазин",
+    "product_code": "P100",
+    "product_name": "Смартфон X100",
+    "category_name": "Смартфоны",
+    "brand_name": "Northwind",
+    "supplier_name": "Поставщик А",
+    "quantity": 1,
+    "gross_amount": "39990.00",
+    "discount_amount": "0.00",
+    "is_return": false
+  },
+  {
+    "order_number": "POS-3002",
+    "order_datetime": "2026-05-02 11:10:00",
+    "customer_external_id": "C003",
+    "channel": "offline",
+    "store_code": "STORE-02",
+    "store_name": "Магазин Северный",
+    "city": "Санкт-Петербург",
+    "address": "Санкт-Петербург, Невский 50",
+    "store_type": "магазин",
+    "product_code": "P400",
+    "product_name": "Наушники Air Sound",
+    "category_name": "Аудио",
+    "brand_name": "Adventure Works",
+    "supplier_name": "Поставщик Г",
+    "quantity": 2,
+    "gross_amount": "11980.00",
+    "discount_amount": "1000.00",
+    "is_return": false
+  }
+]

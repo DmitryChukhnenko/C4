@@ -1,0 +1,38 @@
+[
+  {
+    "external_customer_number": "C001",
+    "customer_name": "Иван Петров",
+    "city": "Москва",
+    "registration_date": "2024-01-12",
+    "loyalty_level": "Gold",
+    "segment": "Постоянный клиент",
+    "is_active": true
+  },
+  {
+    "external_customer_number": "C002",
+    "customer_name": "Анна Смирнова",
+    "city": "Санкт-Петербург",
+    "registration_date": "2024/03/08",
+    "loyalty_level": "Silver",
+    "segment": "Новый клиент",
+    "is_active": true
+  },
+  {
+    "external_customer_number": "C003",
+    "customer_name": "ООО Ромашка",
+    "city": "Казань",
+    "registration_date": "15.09.2023",
+    "loyalty_level": "Basic",
+    "segment": "B2C",
+    "is_active": true
+  },
+  {
+    "external_customer_number": "C004",
+    "customer_name": "Мария Волкова",
+    "city": "Екатеринбург",
+    "registration_date": "2025-11-02",
+    "loyalty_level": "Basic",
+    "segment": "Новый клиент",
+    "is_active": true
+  }
+]

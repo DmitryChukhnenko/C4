@@ -1,0 +1,15 @@
+@startuml
+title Sequence: складская сборка и отгрузка заказа
+
+participant "1С Торговля" as trade1c
+participant "WMS" as wms
+actor "Сотрудник склада" as warehouseWorker
+
+trade1c -> wms: Передает заказ на сборку
+wms -> warehouseWorker: Назначает задачу на комплектование
+warehouseWorker -> wms: Комплектует заказ
+warehouseWorker -> wms: Подтверждает готовность к отгрузке
+wms -> trade1c: Возвращает статус отгрузки
+trade1c --> wms: Подтверждает обновление статуса заказа
+
+@enduml

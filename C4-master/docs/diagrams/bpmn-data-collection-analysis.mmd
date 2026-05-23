@@ -1,0 +1,80 @@
+flowchart LR
+    Start((Старт расписания))
+
+    subgraph Parallel_ETL[Параллельные ETL-пайплайны]
+        direction TB
+        
+        subgraph ETL_SALES[Пайплайн: Продажи]
+            E1[Extract: заказы из онлайн/офлайн]
+            E2[Transform: очистка сумм, валют]
+            E3[Load: fact_sales в DWH]
+            E1 --> E2 --> E3
+        end
+        
+        subgraph ETL_CUST[Пайплайн: Клиенты]
+            C1[Extract: клиенты из CRM]
+            C2[Transform: дедупликация профилей]
+            C3[Load: dim_customer в DWH]
+            C1 --> C2 --> C3
+        end
+        
+        subgraph ETL_STOCK[Пайплайн: Склад]
+            S1[Extract: остатки из WMS]
+            S2[Transform: привязка к справочнику]
+            S3[Load: fact_stock в DWH]
+            S1 --> S2 --> S3
+        end
+        
+        subgraph ETL_REV[Пайплайн: Отзывы]
+            R1[Extract: отзывы из соцсетей]
+            R2[Transform: NLP, тональность]
+            R3[Load: fact_reviews в DWH]
+            R1 --> R2 --> R3
+        end
+    end
+
+    subgraph DWH_Update[Обновление витрин]
+        D1[Формирование sales_mart]
+        D2[Формирование customer_mart]
+        D3[Формирование stock_mart]
+        D4[Формирование review_mart]
+        D5[Расчёт demand_forecast_mart]
+    end
+
+    subgraph BI_Generation[Генерация отчётов]
+        B1[BI: Отчёт по продажам]
+        B2[BI: Отчёт по клиентам]
+        B3[BI: Отчёт по складу]
+        B4[BI: Отчёт по репутации]
+        B5[BI: Прогнозный отчёт]
+    end
+
+    End((Конец))
+
+    %% Запуск параллельных пайплайнов
+    Start --> E1 & C1 & S1 & R1
+
+    %% Загрузка в DWH → формирование витрин
+    E3 --> D1
+    C3 --> D2
+    S3 --> D3
+    R3 --> D4
+    D1 & D3 --> D5
+
+    %% Витрины → конкретные отчёты
+    D1 --> B1
+    D2 --> B2
+    D3 --> B3
+    D4 --> B4
+    D5 --> B5
+
+    %% Отчёты → пользователи
+    B1 & B2 & B3 & B4 & B5 --> End
+
+    %% Легенда ответственности
+    classDef etl fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    classDef dwh fill:#f3e5f5,stroke:#4a148c,stroke-width:2px
+    classDef bi fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px
+    class E1,E2,E3,C1,C2,C3,S1,S2,S3,R1,R2,R3 etl
+    class D1,D2,D3,D4,D5 dwh
+    class B1,B2,B3,B4,B5 bi

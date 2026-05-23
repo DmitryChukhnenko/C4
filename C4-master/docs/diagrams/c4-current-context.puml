@@ -1,0 +1,26 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+title Текущая контекстная архитектура розничного предприятия
+
+Person(customer, "Покупатель", "Покупает товары через онлайн-каналы и офлайн-магазины")
+Person(manager, "Менеджер", "Обрабатывает заказы и обращения клиентов")
+Person(warehouseWorker, "Сотрудник склада", "Комплектует и отгружает заказы")
+Person(accountant, "Бухгалтер / сотрудник документооборота", "Работает с учетными документами")
+
+System(retailInformationSystem, "Информационная система розничного предприятия", "Поддерживает продажи, складской учет, работу с клиентами, сервисные заявки и документооборот")
+
+System_Ext(socialNetworks, "Социальные сети", "Внешняя среда с отзывами и упоминаниями клиентов")
+System_Ext(offlinePOS, "Офлайн-кассы / POS", "Фиксируют продажи в физических магазинах")
+
+Rel(customer, retailInformationSystem, "Оформляет заказы, получает информацию о товарах")
+Rel(manager, retailInformationSystem, "Работает с клиентами, заказами и обращениями")
+Rel(warehouseWorker, retailInformationSystem, "Получает задания на сборку и обновляет статусы отгрузки")
+Rel(accountant, retailInformationSystem, "Работает с документами и учетными данными")
+
+Rel(offlinePOS, retailInformationSystem, "Передает данные об офлайн-продажах")
+
+Rel(customer, socialNetworks, "Оставляет отзывы и упоминания")
+Rel(socialNetworks, retailInformationSystem, "Не интегрированы напрямую в текущую аналитику", "Нет централизованного анализа")
+
+@enduml

@@ -1,0 +1,38 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+title C1 System Context: текущая архитектура розничного предприятия
+
+Person(customer, "Покупатель", "Покупает товары онлайн")
+Person(warehouseWorker, "Сотрудник склада", "Комплектует и отгружает заказы")
+Person(manager, "Менеджер", "Работает с заказами и клиентами")
+
+System_Ext(socialNetworks, "Социальные сети", "Отзывы и упоминания клиентов")
+System_Ext(offlineSales, "Офлайн-продажи", "Кассы магазинов / POS")
+
+System_Boundary(retail, "Розничное предприятие") {
+    System(onlineStore, "Интернет-магазин B2C", "Канал онлайн-продаж через сайт")
+    System(mobileApp, "Мобильное приложение B2C", "Канал онлайн-продаж через мобильное приложение")
+    System(crm, "CRM", "Работа с клиентами и обращениями")
+    System(wms, "WMS", "Складские операции, остатки и отгрузки")
+    System(trade1c, "1С Торговля", "Учет товаров, цен, заказов и продаж")
+    System(sd1c, "1С SD", "Заявки и инциденты")
+    System(doc1c, "1С Документооборот", "Документы и согласования")
+}
+
+Rel(customer, onlineStore, "Оформляет заказ")
+Rel(customer, mobileApp, "Оформляет заказ")
+Rel(customer, socialNetworks, "Оставляет отзывы")
+Rel(manager, crm, "Работает с клиентами")
+Rel(warehouseWorker, wms, "Выполняет складские операции")
+Rel(offlineSales, trade1c, "Передает данные офлайн-продаж")
+
+Rel(onlineStore, trade1c, "Передает заказы, получает цены и остатки")
+Rel(mobileApp, trade1c, "Передает заказы, получает цены и остатки")
+Rel(trade1c, wms, "Передает заказы на сборку")
+Rel(wms, trade1c, "Возвращает остатки и статусы отгрузки")
+Rel(trade1c, crm, "Передает клиентов и заказы")
+Rel(crm, sd1c, "Создает заявки клиентов")
+Rel(trade1c, doc1c, "Передает документы")
+
+@enduml

@@ -1,0 +1,35 @@
+[
+  {
+    "review_external_id": "R-001",
+    "review_datetime": "2026-05-02T20:10:00",
+    "source_name": "Социальные сети",
+    "customer_external_id": "C001",
+    "product_code": "P100",
+    "product_name": "Смартфон X100",
+    "review_text": "  Отличный смартфон, доставка быстро.  ",
+    "rating": 5,
+    "sentiment": "positive"
+  },
+  {
+    "review_external_id": "R-002",
+    "review_datetime": "03.05.2026 10:00",
+    "source_name": "Социальные сети",
+    "customer_external_id": "C002",
+    "product_code": "P200",
+    "product_name": "Ноутбук Pro 14",
+    "review_text": "Долгая доставка, поддержка отвечала не сразу.",
+    "rating": 2,
+    "sentiment": "negative"
+  },
+  {
+    "review_external_id": "R-003",
+    "review_datetime": "2026/05/03 18:25",
+    "source_name": "Социальные сети",
+    "customer_external_id": "C004",
+    "product_code": "P400",
+    "product_name": "Наушники Air Sound",
+    "review_text": "Звук хороший, упаковка обычная.",
+    "rating": 4,
+    "sentiment": "neutral"
+  }
+]

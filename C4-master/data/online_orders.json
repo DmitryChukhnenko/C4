@@ -1,0 +1,50 @@
+[
+  {
+    "order_number": "WEB-1001",
+    "order_datetime": "2026-05-01T10:15:00",
+    "customer_external_id": "C001",
+    "channel": "web",
+    "store_code": "WEB",
+    "product_code": "P100",
+    "product_name": " смартфон x100 ",
+    "category_name": "Смартфоны",
+    "brand_name": "Northwind",
+    "supplier_name": "Поставщик А",
+    "quantity": 1,
+    "gross_amount": "39990.00",
+    "discount_amount": "1990.00",
+    "is_return": false
+  },
+  {
+    "order_number": "WEB-1002",
+    "order_datetime": "2026/05/02 14:30",
+    "customer_external_id": "C002",
+    "channel": "site",
+    "store_code": "WEB",
+    "product_code": "P200",
+    "product_name": "ноутбук pro 14",
+    "category_name": "Ноутбуки",
+    "brand_name": "Contoso",
+    "supplier_name": "Поставщик Б",
+    "quantity": 1,
+    "gross_amount": "89990.00",
+    "discount_amount": "5000.00",
+    "is_return": false
+  },
+  {
+    "order_number": "WEB-1003",
+    "order_datetime": "02.05.2026 18:05",
+    "customer_external_id": "C003",
+    "channel": "internet",
+    "store_code": "WEB",
+    "product_code": "P300",
+    "product_name": "умные часы fit",
+    "category_name": "Гаджеты",
+    "brand_name": "Fabrikam",
+    "supplier_name": "Поставщик В",
+    "quantity": 2,
+    "gross_amount": "15980.00",
+    "discount_amount": "0.00",
+    "is_return": false
+  }
+]

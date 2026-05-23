@@ -1,0 +1,26 @@
+[
+  {
+    "external_ticket_number": "SD-5001",
+    "created_datetime": "2026-05-02T09:00:00",
+    "closed_datetime": "2026-05-02T12:30:00",
+    "customer_external_id": "C002",
+    "channel": "service",
+    "topic": "Доставка",
+    "description": "Клиент уточняет срок доставки заказа WEB-1002.",
+    "priority": "Средний",
+    "status": "Закрыта",
+    "is_sla_breached": false
+  },
+  {
+    "external_ticket_number": "SD-5002",
+    "created_datetime": "2026-05-03 14:00:00",
+    "closed_datetime": "2026-05-04 10:00:00",
+    "customer_external_id": "C004",
+    "channel": "service",
+    "topic": "Возврат",
+    "description": "Клиент спрашивает правила возврата аксессуара.",
+    "priority": "Низкий",
+    "status": "Закрыта",
+    "is_sla_breached": false
+  }
+]

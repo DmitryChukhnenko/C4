@@ -1,0 +1,32 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+title Целевая контекстная архитектура розничного предприятия
+
+Person(customer, "Покупатель", "Покупает товары и оставляет отзывы")
+Person(manager, "Менеджер", "Работает с заказами и клиентами")
+Person(warehouseWorker, "Сотрудник склада", "Комплектует и отгружает заказы")
+Person(analyst, "Аналитик", "Анализирует продажи, спрос, остатки и отзывы")
+Person(topManager, "Руководитель", "Принимает управленческие решения на основе отчетов")
+
+System(operationalSystems, "Операционные системы розничного предприятия", "Интернет-магазин, мобильное приложение, CRM, WMS, 1С Торговля, 1С SD, 1С Документооборот")
+
+System(analyticsPlatform, "Платформа сбора и анализа данных", "ETL, хранилище данных и BI для централизованной аналитики")
+
+System_Ext(socialMonitoring, "Система мониторинга соцмедиа", "Например BrandAnalytics. Собирает отзывы и упоминания клиентов")
+System_Ext(offlinePOS, "Офлайн-кассы / POS", "Фиксируют продажи в физических магазинах")
+
+Rel(customer, operationalSystems, "Оформляет заказы и взаимодействует с компанией")
+Rel(manager, operationalSystems, "Работает с клиентами и заказами")
+Rel(warehouseWorker, operationalSystems, "Работает со складскими операциями")
+
+Rel(offlinePOS, operationalSystems, "Передает данные об офлайн-продажах")
+Rel(customer, socialMonitoring, "Оставляет отзывы и упоминания в соцмедиа")
+
+Rel(operationalSystems, analyticsPlatform, "Передают данные о продажах, клиентах, товарах, остатках, заявках и документах")
+Rel(socialMonitoring, analyticsPlatform, "Передает отзывы и упоминания клиентов")
+
+Rel(analyst, analyticsPlatform, "Строит отчеты, анализирует спрос и отзывы")
+Rel(topManager, analyticsPlatform, "Смотрит BI-дашборды и отчеты")
+
+@enduml

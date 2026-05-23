@@ -1,0 +1,24 @@
+@startuml
+title Sequence: оформление онлайн-заказа
+
+actor "Покупатель" as customer
+participant "Интернет-магазин B2C" as onlineStore
+participant "Мобильное приложение B2C" as mobileApp
+participant "1С Торговля" as trade1c
+participant "CRM" as crm
+participant "WMS" as wms
+
+alt Заказ через сайт
+    customer -> onlineStore: Выбирает товары и оформляет заказ
+    onlineStore -> trade1c: Передает заказ
+else Заказ через мобильное приложение
+    customer -> mobileApp: Выбирает товары и оформляет заказ
+    mobileApp -> trade1c: Передает заказ
+end
+
+trade1c -> crm: Синхронизирует данные клиента и заказа
+crm --> trade1c: Подтверждает обновление клиента
+trade1c -> wms: Передает заказ на сборку
+wms --> trade1c: Подтверждает получение заказа
+
+@enduml

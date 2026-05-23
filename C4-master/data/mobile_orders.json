@@ -1,0 +1,34 @@
+[
+  {
+    "order_number": "MOB-2001",
+    "order_datetime": "2026-05-03 09:45:00",
+    "customer_external_id": "C001",
+    "channel": "app",
+    "store_code": "MOBILE",
+    "product_code": "P300",
+    "product_name": "Умные часы Fit",
+    "category_name": "Гаджеты",
+    "brand_name": "Fabrikam",
+    "supplier_name": "Поставщик В",
+    "quantity": 1,
+    "gross_amount": "7990.00",
+    "discount_amount": "500.00",
+    "is_return": false
+  },
+  {
+    "order_number": "MOB-2002",
+    "order_datetime": "2026-05-03T12:20:00",
+    "customer_external_id": "C004",
+    "channel": "mobile_app",
+    "store_code": "MOBILE",
+    "product_code": "P400",
+    "product_name": "наушники air sound",
+    "category_name": "Аудио",
+    "brand_name": "Adventure Works",
+    "supplier_name": "Поставщик Г",
+    "quantity": 1,
+    "gross_amount": "5990.00",
+    "discount_amount": "0.00",
+    "is_return": false
+  }
+]

@@ -1,0 +1,67 @@
+flowchart LR
+    subgraph Sources[Источники данных]
+        A[Интернет-магазин]
+        B[Мобильное приложение]
+        C[CRM]
+        D[1С Торговля]
+        W[WMS]
+        S[1С SD]
+        DOC[1С Документооборот]
+        POS[Офлайн-продажи / POS]
+        SOC[Социальные сети]
+    end
+
+    subgraph ETL_Pipelines[ETL-пайплайны по доменам]
+        direction TB
+        ETL_SALES[ETL: Продажи]
+        ETL_CUST[ETL: Клиенты]
+        ETL_STOCK[ETL: Складские остатки]
+        ETL_REV[ETL: Отзывы]
+        ETL_TICKETS[ETL: Сервисные заявки]
+    end
+
+    subgraph DWH[Хранилище данных]
+        DM_SALES[Витрина: fact_sales + dim_*]
+        DM_CUST[Витрина: dim_customer + сегменты]
+        DM_STOCK[Витрина: fact_stock + остатки]
+        DM_REV[Витрина: fact_reviews + тональность]
+        DM_DEMAND[Витрина: прогноз спроса]
+    end
+
+    subgraph BI_Reports[BI-система: отчёты]
+        R1[Отчёт: Динамика продаж по каналам]
+        R2[Отчёт: LTV и сегментация клиентов]
+        R3[Отчёт: Оборачиваемость товаров]
+        R4[Отчёт: Анализ отзывов и репутация]
+        R5[Отчёт: Прогноз закупок]
+    end
+
+    %% Потоки данных: Источники → ETL
+    A & B & D & POS -->|Заказы, чеки, оплаты| ETL_SALES
+    C -->|Клиенты, сегменты| ETL_CUST
+    W -->|Остатки, движения| ETL_STOCK
+    SOC -->|Отзывы, упоминания| ETL_REV
+    S -->|Заявки, инциденты| ETL_TICKETS
+
+    %% ETL → Витрины (каждый пайплайн в свою витрину)
+    ETL_SALES -->|Очищенные продажи| DM_SALES
+    ETL_CUST -->|Нормализованные клиенты| DM_CUST
+    ETL_STOCK -->|Актуальные остатки| DM_STOCK
+    ETL_REV -->|Обработанные отзывы| DM_REV
+    ETL_TICKETS -->|Структурированные заявки| DM_SALES
+
+    %% Витрины → BI-отчёты (явная связь 1:1)
+    DM_SALES --> R1
+    DM_CUST --> R2
+    DM_STOCK --> R3
+    DM_REV --> R4
+    DM_SALES & DM_STOCK --> DM_DEMAND
+    DM_DEMAND --> R5
+
+    %% Стили для наглядности
+    classDef etl fill:#e1f5fe,stroke:#01579b
+    classDef dwh fill:#f3e5f5,stroke:#4a148c
+    classDef bi fill:#e8f5e9,stroke:#1b5e20
+    class ETL_SALES,ETL_CUST,ETL_STOCK,ETL_REV,ETL_TICKETS etl
+    class DM_SALES,DM_CUST,DM_STOCK,DM_REV,DM_DEMAND dwh
+    class R1,R2,R3,R4,R5 bi

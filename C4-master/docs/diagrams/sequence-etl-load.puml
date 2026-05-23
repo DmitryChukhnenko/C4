@@ -1,0 +1,44 @@
+@startuml
+title Sequence: периодическая ETL-загрузка в хранилище данных
+
+participant "Scheduler" as scheduler
+participant "ETL" as etl
+participant "Интернет-магазин B2C" as onlineStore
+participant "Мобильное приложение B2C" as mobileApp
+participant "CRM" as crm
+participant "WMS" as wms
+participant "1С Торговля" as trade1c
+participant "1С SD" as sd1c
+participant "1С Документооборот" as doc1c
+participant "Офлайн-продажи" as offlineSales
+participant "Социальные сети" as socialNetworks
+database "Хранилище данных" as dwh
+
+scheduler -> etl: Запускает периодическую загрузку
+
+etl -> onlineStore: Запрашивает данные онлайн-продаж
+onlineStore --> etl: Возвращает заказы и действия пользователей
+etl -> mobileApp: Запрашивает данные мобильных продаж
+mobileApp --> etl: Возвращает заказы и действия пользователей
+etl -> crm: Запрашивает клиентов и обращения
+crm --> etl: Возвращает клиентские данные
+etl -> wms: Запрашивает остатки и складские операции
+wms --> etl: Возвращает складские данные
+etl -> trade1c: Запрашивает продажи, товары и цены
+trade1c --> etl: Возвращает учетные данные
+etl -> sd1c: Запрашивает инциденты и заявки
+sd1c --> etl: Возвращает сервисные данные
+etl -> doc1c: Запрашивает документы и статусы
+doc1c --> etl: Возвращает данные документооборота
+etl -> offlineSales: Запрашивает чеки и возвраты
+offlineSales --> etl: Возвращает офлайн-продажи
+etl -> socialNetworks: Запрашивает отзывы и упоминания
+socialNetworks --> etl: Возвращает отзывы и упоминания
+
+etl -> etl: Проверяет качество данных
+etl -> etl: Очищает и нормализует данные
+etl -> etl: Объединяет данные по ключам
+etl -> dwh: Загружает очищенные данные
+dwh --> etl: Подтверждает загрузку
+
+@enduml

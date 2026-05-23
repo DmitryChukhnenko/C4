@@ -1,0 +1,53 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+title C1 System Context: целевая архитектура с аналитической платформой
+
+Person(customer, "Покупатель", "Покупает товары онлайн")
+Person(warehouseWorker, "Сотрудник склада", "Комплектует и отгружает заказы")
+Person(manager, "Менеджер", "Работает с клиентами")
+Person(analyst, "Аналитик", "Анализирует продажи, спрос и отзывы")
+Person(topManager, "Руководитель", "Принимает управленческие решения")
+
+System_Ext(socialMonitoring, "Система мониторинга соцмедиа", "Например BrandAnalytics. Собирает отзывы и упоминания клиентов")
+System_Ext(offlineSales, "Офлайн-продажи", "Кассы магазинов / POS")
+
+System_Boundary(retail, "Розничное предприятие") {
+    System(onlineStore, "Интернет-магазин B2C", "Канал онлайн-продаж через сайт")
+    System(mobileApp, "Мобильное приложение B2C", "Канал онлайн-продаж через мобильное приложение")
+    System(crm, "CRM", "Работа с клиентами и обращениями")
+    System(wms, "WMS", "Складские операции, остатки и отгрузки")
+    System(trade1c, "1С Торговля", "Учет товаров, цен, заказов и продаж")
+    System(sd1c, "1С SD", "Заявки и инциденты")
+    System(doc1c, "1С Документооборот", "Документы и согласования")
+    System(etl, "ETL", "Сбор, очистка и загрузка данных")
+    System(dwh, "Хранилище данных", "Единое хранилище исторических данных")
+    System(bi, "BI-система", "Отчеты, дашборды и аналитика")
+}
+
+Rel(customer, onlineStore, "Оформляет заказ")
+Rel(customer, mobileApp, "Оформляет заказ")
+Rel(customer, socialMonitoring, "Оставляет отзывы")
+Rel(manager, crm, "Работает с клиентами")
+Rel(warehouseWorker, wms, "Выполняет складские операции")
+Rel(offlineSales, trade1c, "Передает данные офлайн-продаж")
+
+Rel(onlineStore, trade1c, "Передает заказы")
+Rel(mobileApp, trade1c, "Передает заказы")
+Rel(trade1c, wms, "Передает заказы на сборку")
+Rel(trade1c, crm, "Передает клиентов и заказы")
+
+Rel(onlineStore, etl, "Данные онлайн-продаж")
+Rel(mobileApp, etl, "Данные мобильных продаж")
+Rel(crm, etl, "Клиенты и обращения")
+Rel(wms, etl, "Остатки и складские операции")
+Rel(trade1c, etl, "Продажи, товары и цены")
+Rel(sd1c, etl, "Инциденты и заявки")
+Rel(doc1c, etl, "Документы и статусы")
+Rel(socialMonitoring, etl, "Отзывы и упоминания")
+Rel(socialMonitoring, crm, "Взаимодействия")
+Rel(etl, dwh, "Загружает очищенные данные")
+Rel(dwh, bi, "Предоставляет данные для анализа")
+Rel(analyst, bi, "Строит отчеты и анализ")
+Rel(topManager, bi, "Смотрит дашборды")
+@enduml

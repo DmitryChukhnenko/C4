@@ -1,0 +1,89 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+title C3 Component: BI-система (отчётно-ориентированная)
+
+Person(analyst, "Аналитик", "Строит дашборды и исследует данные")
+Person(manager, "Руководитель", "Получает готовые отчёты для решений")
+
+Container(dwh, "Хранилище данных", "Data Warehouse", "Витрины: fact_*, dim_*")
+
+' BI-модули по типам отчётов
+Container_Boundary(bi_sales, "Модуль: Продажи") {
+    Component(dm_reader_sales, "Data Mart Reader", "SQL", "Чтение fact_sales + dim_*")
+    Component(sales_calc, "Расчёт метрик", "Агрегация", "Выручка, средний чек, конверсия")
+    Component(sales_viz, "Визуализатор", "Charts", "Графики продаж по каналам/времени")
+}
+
+Container_Boundary(bi_customers, "Модуль: Клиенты") {
+    Component(dm_reader_cust, "Data Mart Reader", "SQL", "Чтение dim_customer + сегменты")
+    Component(ltv_calc, "LTV-анализ", "Модели", "Расчёт пожизненной ценности")
+    Component(cust_viz, "Визуализатор", "Сегменты", "Диаграммы распределения клиентов")
+}
+
+Container_Boundary(bi_stock, "Модуль: Склад") {
+    Component(dm_reader_stock, "Data Mart Reader", "SQL", "Чтение fact_stock")
+    Component(turnover_calc, "Оборачиваемость", "Формулы", "Дни оборота, дефициты")
+    Component(stock_viz, "Визуализатор", "Тепловые карты", "Остатки по складам/товарам")
+}
+
+Container_Boundary(bi_reviews, "Модуль: Отзывы") {
+    Component(dm_reader_rev, "Data Mart Reader", "SQL", "Чтение fact_reviews")
+    Component(sentiment_calc, "Анализ тональности", "NLP", "Доля позитива/негатива")
+    Component(rev_viz, "Визуализатор", "Word clouds", "Тренды в отзывах")
+}
+
+Container_Boundary(bi_forecast, "Модуль: Прогноз") {
+    Component(dm_reader_demand, "Data Mart Reader", "SQL", "Чтение fact_sales + fact_stock")
+    Component(forecast_model, "Прогнозная модель", "Time Series", "ARIMA/простое сглаживание")
+    Component(forecast_viz, "Визуализатор", "Прогнозные графики", "План закупок на период")
+}
+
+' Отчётный слой (финальные артефакты)
+Container_Boundary(reports, "Отчёты") {
+    Component(report_sales, "Отчёт: Продажи", "PDF/Excel", "Динамика, каналы, топ-товары")
+    Component(report_cust, "Отчёт: Клиенты", "PDF/Excel", "Сегменты, LTV, отток")
+    Component(report_stock, "Отчёт: Склад", "PDF/Excel", "Оборачиваемость, дефициты")
+    Component(report_rev, "Отчёт: Репутация", "PDF/Excel", "Тональность, темы жалоб")
+    Component(report_forecast, "Отчёт: Прогноз", "PDF/Excel", "План закупок, риски")
+}
+
+' Потоки: DWH → BI-модули
+Rel(dwh, dm_reader_sales, "fact_sales + dim_*")
+Rel(dwh, dm_reader_cust, "dim_customer")
+Rel(dwh, dm_reader_stock, "fact_stock")
+Rel(dwh, dm_reader_rev, "fact_reviews")
+Rel(dwh, dm_reader_demand, "fact_sales + fact_stock")
+
+' Потоки: Чтение → Расчёт → Визуализация
+Rel(dm_reader_sales, sales_calc, "Данные продаж")
+Rel(sales_calc, sales_viz, "Метрики")
+Rel(sales_viz, report_sales, "Готовые графики")
+
+Rel(dm_reader_cust, ltv_calc, "Профили клиентов")
+Rel(ltv_calc, cust_viz, "Сегменты")
+Rel(cust_viz, report_cust, "Готовые графики")
+
+Rel(dm_reader_stock, turnover_calc, "Остатки")
+Rel(turnover_calc, stock_viz, "Показатели оборота")
+Rel(stock_viz, report_stock, "Готовые графики")
+
+Rel(dm_reader_rev, sentiment_calc, "Отзывы")
+Rel(sentiment_calc, rev_viz, "Тональность")
+Rel(rev_viz, report_rev, "Готовые графики")
+
+Rel(dm_reader_demand, forecast_model, "История")
+Rel(forecast_model, forecast_viz, "Прогноз")
+Rel(forecast_viz, report_forecast, "План закупок")
+
+' Потоки: Пользователи → Отчёты
+Rel(analyst, sales_viz, "Исследует данные")
+Rel(analyst, report_sales, "Экспортирует отчёт")
+Rel(manager, report_sales, "Получает PDF")
+Rel(manager, report_forecast, "Принимает решения")
+
+' Связи между модулями (опционально)
+Rel(sales_calc, forecast_model, "История для прогноза")
+Rel(stock_viz, forecast_model, "Остатки для учёта")
+
+@enduml
